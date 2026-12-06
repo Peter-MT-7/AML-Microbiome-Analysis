@@ -29,7 +29,7 @@ AML-Microbiome-Analysis/
 ├── README.md
 │
 ├── test_data/
-│   └── Input datasets and metadata
+│   └── input test data
 │
 ├── preprocessing/
 │   └── Data clean and  preprocessing
