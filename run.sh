@@ -1,0 +1,1 @@
+python3 run_pipeline.py   --X_list test_data/A_X.tsv test_data/B_X.tsv test_data/C_X.tsv --Y_list test_data/A_Y.tsv test_data/B_Y.tsv test_data/C_Y.tsv  --names A B C --strategies c2c,loco,external --models fnn,logistic,rf,xgb  --outdir results
