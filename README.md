@@ -11,16 +11,6 @@ The study integrates gut microbiome metagenomic data, multi-dimensional microbia
 
 The primary objectives are to characterize AML-associated gut microbial alterations, evaluate the diagnostic potential of microbial features, and explore potential biological mechanisms underlying the relationship between gut microbiota and AML.
 
-## Research Objectives
-
-- **Microbiome characterization:** Identify differences in gut microbial composition and functional profiles between AML patients and healthy controls.
-- **Multi-dimensional analysis:** Investigate microbial features at species and gene levels, as well as their combined profiles.
-- **Machine learning:** Develop and evaluate classification models for distinguishing AML patients from healthy controls.
-- **Model interpretation:** Identify important microbial features using SHAP-based feature interpretation.
-- **Cross-cohort validation:** Assess model robustness and generalizability across independent cohorts and multiple validation strategies.
-- **Functional investigation:** Explore the biological relevance of key microbial genes, particularly those involved in arginine biosynthesis.
-- **Experimental validation:** Integrate qRT-PCR and Sanger sequencing results to validate selected microbial gene candidates.
-
 ## Repository Structure
 
 ```text
