@@ -29,17 +29,14 @@ AML-Microbiome-Analysis/
 │
 ├── README.md
 │
-├── data/
+├── test_data/
 │   └── Input datasets and metadata
 │
 ├── preprocessing/
-│   └── Data preprocessing and normalization
+│   └── Data clean and  preprocessing
 │
 ├── batch_correction/
 │   └── Cross-cohort batch effect correction
-│
-├── differential_analysis/
-│   └── Differential microbial abundance analysis
 │
 ├── machine_learning/
 │   └── Model construction and evaluation
@@ -74,13 +71,7 @@ To minimize technical variation among independent metagenomic cohorts, batch cor
 
 The corrected microbial abundance profiles are subsequently used for downstream statistical analyses and machine learning.
 
-### 3. Differential Microbiome Analysis
-
-Differential microbial features are investigated to characterize AML-associated alterations.
-
-Analyses include microbial species and gene-level abundance comparisons, together with functional annotation and pathway interpretation.
-
-### 4. Machine Learning Model Construction
+### 3. Machine Learning Model Construction
 
 Multiple machine learning algorithms are implemented to evaluate the diagnostic potential of gut microbiome features.
 
@@ -93,7 +84,7 @@ The evaluated models include:
 
 Model performance is primarily evaluated using the area under the receiver operating characteristic curve (AUC).
 
-### 5. Model Validation
+### 4. Model Validation
 
 To assess model robustness and generalizability, multiple validation strategies are implemented:
 
@@ -102,11 +93,11 @@ To assess model robustness and generalizability, multiple validation strategies 
 - External validation.
 - Leave-one-cohort-out (LOCO) validation.
 
-### 6. Model Interpretation
+### 5. Model Interpretation
 
 SHAP (SHapley Additive exPlanations) is used to interpret model predictions and identify important microbial features associated with AML classification.
 
-### 7. Functional and Experimental Validation
+### 6. Functional and Experimental Validation
 
 Key microbial genes are further investigated through functional annotation and pathway analysis.
 
@@ -151,15 +142,9 @@ Detailed instructions for individual scripts will be added as the repository is 
 
 The analyses utilize publicly available metagenomic datasets from independent sequencing cohorts.
 
-Please refer to the associated scientific publication for accession numbers, sample information, and data availability details.
-
-No individual-level sensitive clinical information should be uploaded to this public repository.
-
 ## Citation
 
-If you use this repository or its analytical workflows in your research, please cite the associated publication:
-
-**[The manuscript citation will be added upon publication.]**
+If you use this repository or its analytical workflows in your research, please cite in the associated publication.
 
 ## License
 
