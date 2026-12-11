@@ -36,8 +36,8 @@ AML-Microbiome-Analysis/
 ├── interpretation/
 │   └── SHAP analysis and feature interpretation
 │
-└── visualization/
-    └── Statistical analysis and figure generation
+└── metagenome_prepare/
+    └── metagenome analysis
 ```
 
 *Note: The directory structure may be updated as the project develops.*
