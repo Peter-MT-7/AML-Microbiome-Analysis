@@ -28,7 +28,7 @@ for S in $SAMPLES; do
     megahit -1 $OUT/clean/${S}_clean_1.fq.gz -2 $OUT/clean/${S}_clean_2.fq.gz \
             -t $T --min-contig-len 500 -o $OUT/megahit/$S --out-prefix $S
 
-    # 4. MetaGeneMark ORF 预测,基因重命名为 样品名_序号,并去掉 <100bp 的基因
+    # 4. MetaGeneMark ORF 预测,并去掉 <100bp 的基因
     gmhmmp -a -d -f G -m $GMS_MODEL \
            -A $OUT/orf/$S.faa -D $OUT/orf/$S.raw.fna \
            -o $OUT/orf/$S.gff $OUT/megahit/$S/$S.contigs.fa
@@ -39,17 +39,20 @@ for S in $SAMPLES; do
         END { out() }' $OUT/orf/$S.raw.fna > $OUT/orf/$S.genes.fna
 done
 
-# 5. CD-HIT 去冗余,得到初始基因集
+# 5. CD-HIT 去冗余
 cat $OUT/orf/*.genes.fna > $OUT/catalogue/all_genes.fna
 cd-hit-est -i $OUT/catalogue/all_genes.fna -o $OUT/catalogue/gene_catalogue.fna \
            -c 0.9 -aS 0.9 -G 0 -g 1 -d 0 -M 0 -T $T
 
-# 6. 构建基因集索引
+# 6. diamond 比对并 构建基因集索引
+[ -f $OUT/annotation/nr.dmnd ] || diamond makedb --in $NR_FASTA -d $OUT/annotation/nr -p $T
+diamond blastx -d $OUT/annotation/nr -q $OUT/catalogue/gene_catalogue.fna \
+	        -e 1e-5 -f 6 -p $T -o $OUT/annotation/gene_vs_nr.m8
 bowtie2-build --threads $T $OUT/catalogue/gene_catalogue.fna $OUT/mapping/gene_catalogue
 
-# 7. 各样品 clean data 比对到基因集,统计每个基因的 reads 数
+# 7. 各样品 clean data 比对到基因集,统计 reads 数
 for S in $SAMPLES; do
-    bowtie2 -p $T --very-sensitive -x $OUT/mapping/gene_catalogue \
+    bowtie2 -p $T --end-to-end --sensitive -x $OUT/mapping/gene_catalogue \
             -1 $OUT/clean/${S}_clean_1.fq.gz -2 $OUT/clean/${S}_clean_2.fq.gz \
         | samtools view -b -F 2308 - \
         | samtools sort -@ $T -o $OUT/mapping/$S.bam -
