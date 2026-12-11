@@ -21,9 +21,6 @@ AML-Microbiome-Analysis/
 ├── test_data/
 │   └── input test data
 │
-├── preprocessing/
-│   └── Data clean and  preprocessing
-│
 ├── batch_correction/
 │   └── Cross-cohort batch effect correction
 │
@@ -37,7 +34,11 @@ AML-Microbiome-Analysis/
 │   └── SHAP analysis and feature interpretation
 │
 └── metagenome_prepare/
-    └── metagenome analysis
+│    └── metagenome analysis
+├── run.sh
+│    └── work shell
+└── run_pipeline.py
+     └── the run pipeline of machine learning
 ```
 
 *Note: The directory structure may be updated as the project develops.*
