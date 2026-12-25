@@ -219,9 +219,6 @@ if (all(rowSums(table(
 
 message("\nPreprocessing abundance matrix...")
 
-# Remove low-prevalence features
-prevalence <- rowMeans(x > 0)
-
 keep <- rowSums(x) >= MIN_TOTAL
 
 x <- x[keep, , drop = FALSE]
