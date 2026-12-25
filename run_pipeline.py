@@ -63,6 +63,7 @@ def parse_args():
     p.add_argument("--shap_top_n", type=int, default=100)
     p.add_argument("--shap_save_values", action="store_true", help="also save full sample x feature SHAP matrices")
     p.add_argument("--no_probe", action="store_true", help="skip the cohort-predictability probe")
+    p.add_argument("--positive_label", default="case",help="label treated as the positive class")
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--n_jobs", type=int, default=8)
     p.add_argument("--outdir", default="results_multicohort")
