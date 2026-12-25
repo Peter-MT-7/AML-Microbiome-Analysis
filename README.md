@@ -99,7 +99,7 @@ Selected microbial gene candidates are further evaluated using qRT-PCR and Sange
 
 The analyses primarily use R and Python.
 
-**R packages**
+**Major R packages**
 - MMUPHin
 - vegan
 - ggplot2
@@ -107,7 +107,7 @@ The analyses primarily use R and Python.
 - tidyr
 - STAMP (for differential analysis, where applicable)
 
-**Python packages**
+**Major Python packages**
 - pandas
 - numpy
 - scikit-learn
